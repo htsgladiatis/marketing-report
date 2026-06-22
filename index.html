@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сводная таблица рекламных кампаний</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #366092 0%, #4472C4 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-card .label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .value {
+            color: #366092;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            padding: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: #4472C4;
+            color: white;
+        }
+
+        th {
+            padding: 15px 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f5f7fa;
+        }
+
+        tbody tr.total-row {
+            background: #D9E1F2;
+            font-weight: bold;
+        }
+
+        tbody tr.total-row:hover {
+            background: #c8d5ec;
+        }
+
+        td {
+            padding: 12px 10px;
+            font-size: 13px;
+        }
+
+        .num {
+            text-align: right;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .status.active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.recent {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status.approved {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .table-container {
+                padding: 15px;
+            }
+
+            th, td {
+                padding: 8px 6px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Сводная таблица рекламных кампаний</h1>
+            <p>Период: 15.06.2026 - 21.06.2026</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="label">Всего кампаний</div>
+                <div class="value">11</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Общий расход</div>
+                <div class="value">173 953 ₽</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Конверсии</div>
+                <div class="value">104</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Клики</div>
+                <div class="value">2 848</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№ кампании</th>
+                        <th>Название</th>
+                        <th>Статус</th>
+                        <th>Места</th>
+                        <th class="num">Расход, ₽</th>
+                        <th class="num">Конв.</th>
+                        <th class="num">СРА, ₽</th>
+                        <th class="num">СРС, ₽</th>
+                        <th class="num">Показы</th>
+                        <th class="num">Клики</th>
+                        <th class="num">СТR, %</th>
+                        <th class="num">Конв., %</th>
+                        <th class="num">Отказы, %</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>РК-15297391</td>
+                        <td>ЕПСС Карасс: РСЯ, МСК, ОК</td>
+                        <td><span class="status recent">недавно незавизов</span></td>
+                        <td>РСЯ</td>
+                        <td class="num">64 050.00</td>
+                        <td class="num">49</td>
+                        <td class="num">1 166.67</td>
+                        <td class="num">65.87</td>
+                        <td class="num">90 138</td>
+                        <td class="num">797</td>
+                        <td class="num">0.88</td>
+                        <td class="num">5.65</td>
+                        <td class="num">18.41</td>
+                    </tr>
+                    <tr>
+                        <td>РК-15287956</td>
+                        <td>Карасс: Поиск, МСК</td>
+                        <td><span class="status recent">недавно незавизов</span></td>
+                        <td>Поиск</td>
+                        <td class="num">24 005.18</td>
+                        <td class="num">2</td>
+                        <td class="num">9 070.38</td>
+                        <td class="num">103.91</td>
+                        <td class="num">4 556</td>
+                        <td class="num">180</td>
+                        <td class="num">4.17</td>
+                        <td class="num">1.05</td>
+                        <td class="num">19.40</td>
+                    </tr>
+                    <tr>
+                        <td>70883406</td>
+                        <td>Карасс: кл. Мастер. МСК, ОК</td>
+                        <td><span class="status recent">недавно несценные расходы</span></td>
+                        <td>Поиск и РСЯ</td>
+                        <td class="num">8 148.80</td>
+                        <td class="num">2</td>
+                        <td class="num">3 339.67</td>
+                        <td class="num">41.49</td>
+                        <td class="num">7 221</td>
+                        <td class="num">161</td>
+                        <td class="num">2.22</td>
+                        <td class="num">1.24</td>
+                        <td class="num">26.43</td>
+                    </tr>
+                    <tr>
+                        <td>70665349</td>
+                        <td>Карасс: гл. Мастер. МСК, ОК</td>
+                        <td><span class="status recent">недавно несценные расходы</span></td>
+                        <td>Поиск и РСЯ</td>
+                        <td class="num">14 695.26</td>
+                        <td class="num">5</td>
+                        <td class="num">2 469.06</td>
+                        <td class="num">102.06</td>
+                        <td class="num">4 464</td>
+                        <td class="num">116</td>
+                        <td class="num">2.64</td>
+                        <td class="num">4.24</td>
+                        <td class="num">20.70</td>
+                    </tr>
+                    <tr>
+                        <td>70663323</td>
+                        <td>Карасс: Ретаргетинг, МСК, ОК, 2</td>
+                        <td><span class="status approved">одобрено незавизов</span></td>
+                        <td>РСЯ</td>
+                        <td class="num">3 608.49</td>
+                        <td class="num">0</td>
+                        <td class="num">0.00</td>
+                        <td class="num">65.19</td>
+                        <td class="num">3 960</td>
+                        <td class="num">46</td>
+                        <td class="num">1.16</td>
+                        <td class="num">0.00</td>
+                        <td class="num">2.96</td>
+                    </tr>
+                    <tr>
+                        <td>70663309</td>
+                        <td>Карасс: Ретаргетинг: фиц. МСК, ОК, 2</td>
+                        <td><span class="status approved">одобрено незавизов</span></td>
+                        <td>РСЯ</td>
+                        <td class="num">630.43</td>
+                        <td class="num">0</td>
+                        <td class="num">0.00</td>
+                        <td class="num">11.23</td>
+                        <td class="num">3 647</td>
+                        <td class="num">46</td>
+                        <td class="num">1.26</td>
+                        <td class="num">0.00</td>
+                        <td class="num">8.00</td>
+                    </tr>
+                    <tr>
+                        <td>РК-71072754</td>
+                        <td>Карасс: Мастер, СПБ, ОК: гл.</td>
+                        <td><span class="status recent">недавно несценные расходы</span></td>
+                        <td>Поиск и РСЯ</td>
+                        <td class="num">19 773.20</td>
+                        <td class="num">23</td>
+                        <td class="num">587.76</td>
+                        <td class="num">26.54</td>
+                        <td class="num">24 194</td>
+                        <td class="num">518</td>
+                        <td class="num">2.14</td>
+                        <td class="num">4.44</td>
+                        <td class="num">25.93</td>
+                    </tr>
+                    <tr>
+                        <td>РК-71013989</td>
+                        <td>Карасс: РСЯ, СПБ, ОК, 06-26</td>
+                        <td><span class="status recent">недавно незавизов</span></td>
+                        <td>РСЯ</td>
+                        <td class="num">11 967.76</td>
+                        <td class="num">3</td>
+                        <td class="num">3 242.26</td>
+                        <td class="num">19.80</td>
+                        <td class="num">79 723</td>
+                        <td class="num">489</td>
+                        <td class="num">0.61</td>
+                        <td class="num">0.61</td>
+                        <td class="num">31.42</td>
+                    </tr>
+                    <tr>
+                        <td>82352085</td>
+                        <td>Карасс: Поиск, СПБ, ОК</td>
+                        <td><span class="status recent">недавно незавизов</span></td>
+                        <td>Поиск</td>
+                        <td class="num">22 062.00</td>
+                        <td class="num">0</td>
+                        <td class="num">0.00</td>
+                        <td class="num">62.95</td>
+                        <td class="num">1 397</td>
+                        <td class="num">218</td>
+                        <td class="num">15.60</td>
+                        <td class="num">0.00</td>
+                        <td class="num">19.21</td>
+                    </tr>
+                    <tr>
+                        <td>79617927</td>
+                        <td>Копия: Карасс: Ретаргетинг, ФиЦ, СПБ</td>
+                        <td><span class="status approved">одобрено незавизов</span></td>
+                        <td>РСЯ</td>
+                        <td class="num">3 660.00</td>
+                        <td class="num">10</td>
+                        <td class="num">300.00</td>
+                        <td class="num">12.75</td>
+                        <td class="num">22 021</td>
+                        <td class="num">169</td>
+                        <td class="num">0.75</td>
+                        <td class="num">5.92</td>
+                        <td class="num">13.08</td>
+                    </tr>
+                    <tr>
+                        <td>71273405</td>
+                        <td>Карасс: Мастер, СПБ, СГТ, 3</td>
+                        <td><span class="status approved">одобрено несценные расходы</span></td>
+                        <td>Поиск и РСЯ</td>
+                        <td class="num">1 352.00</td>
+                        <td class="num">10</td>
+                        <td class="num">100.00</td>
+                        <td class="num">10.13</td>
+                        <td class="num">4 829</td>
+                        <td class="num">108</td>
+                        <td class="num">3.27</td>
+                        <td class="num">6.33</td>
+                        <td class="num">21.57</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="4">ИТОГО</td>
+                        <td class="num">173 953.12</td>
+                        <td class="num">104</td>
+                        <td class="num">1 863.25</td>
+                        <td class="num">47.45</td>
+                        <td class="num">246 150</td>
+                        <td class="num">2 848</td>
+                        <td class="num">3.15</td>
+                        <td class="num">2.68</td>
+                        <td class="num">18.83</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Отчет по рекламным кампаниям | Обновлено: 21.06.2026</p>
+        </div>
+    </div>
+</body>
+</html>
